@@ -163,7 +163,7 @@ export const getAuthTables = (
 				email: {
 					type: "string",
 					unique: true,
-					required: true,
+					required: false,
 					fieldName: options.user?.fields?.email || "email",
 					sortable: true,
 				},

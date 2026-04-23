@@ -268,15 +268,15 @@ export const linkSocialAccount = createAuthEndpoint(
 
 			const linkingUserId = String(linkingUserInfo.user.id);
 
-			if (!linkingUserInfo.user.email) {
-				c.context.logger.error("User email not found", {
-					provider: c.body.provider,
-				});
-				throw APIError.from(
-					"UNAUTHORIZED",
-					BASE_ERROR_CODES.USER_EMAIL_NOT_FOUND,
-				);
-			}
+			// if (!linkingUserInfo.user.email) {
+			// 	c.context.logger.error("User email not found", {
+			// 		provider: c.body.provider,
+			// 	});
+			// 	throw APIError.from(
+			// 		"UNAUTHORIZED",
+			// 		BASE_ERROR_CODES.USER_EMAIL_NOT_FOUND,
+			// 	);
+			// }
 
 			const existingAccounts = await c.context.internalAdapter.findAccounts(
 				session.user.id,
@@ -308,6 +308,7 @@ export const linkSocialAccount = createAuthEndpoint(
 			}
 
 			if (
+				session.user.email &&
 				linkingUserInfo.user.email?.toLowerCase() !==
 					session.user.email.toLowerCase() &&
 				c.context.options.account?.accountLinking?.allowDifferentEmails !== true

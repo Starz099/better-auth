@@ -21,7 +21,7 @@ export async function handleOAuthUserInfo(
 		opts;
 	const dbUser = await c.context.internalAdapter
 		.findOAuthUser(
-			userInfo.email.toLowerCase(),
+			userInfo.email?.toLowerCase(),
 			account.accountId,
 			account.providerId,
 		)
@@ -88,7 +88,7 @@ export async function handleOAuthUserInfo(
 			if (
 				userInfo.emailVerified &&
 				!dbUser.user.emailVerified &&
-				userInfo.email.toLowerCase() === dbUser.user.email
+				userInfo.email?.toLowerCase() === dbUser.user.email
 			) {
 				await c.context.internalAdapter.updateUser(dbUser.user.id, {
 					emailVerified: true,
@@ -129,7 +129,7 @@ export async function handleOAuthUserInfo(
 			if (
 				userInfo.emailVerified &&
 				!dbUser.user.emailVerified &&
-				userInfo.email.toLowerCase() === dbUser.user.email
+				userInfo.email?.toLowerCase() === dbUser.user.email
 			) {
 				await c.context.internalAdapter.updateUser(dbUser.user.id, {
 					emailVerified: true,
@@ -141,9 +141,9 @@ export async function handleOAuthUserInfo(
 			// update user info from the provider if overrideUserInfo is true
 			user = await c.context.internalAdapter.updateUser(dbUser.user.id, {
 				...restUserInfo,
-				email: userInfo.email.toLowerCase(),
+				email: userInfo.email?.toLowerCase(),
 				emailVerified:
-					userInfo.email.toLowerCase() === dbUser.user.email
+					userInfo.email?.toLowerCase() === dbUser.user.email
 						? dbUser.user.emailVerified || userInfo.emailVerified
 						: userInfo.emailVerified,
 			});
@@ -172,7 +172,7 @@ export async function handleOAuthUserInfo(
 				await c.context.internalAdapter.createOAuthUser(
 					{
 						...restUserInfo,
-						email: userInfo.email.toLowerCase(),
+						email: userInfo.email?.toLowerCase(),
 					},
 					accountData,
 				);
@@ -183,6 +183,7 @@ export async function handleOAuthUserInfo(
 			if (
 				!userInfo.emailVerified &&
 				user &&
+				user?.email &&
 				c.context.options.emailVerification?.sendOnSignUp &&
 				c.context.options.emailVerification?.sendVerificationEmail
 			) {

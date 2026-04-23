@@ -187,7 +187,7 @@ export const callbackOAuth = createAuthEndpoint(
 			}
 
 			if (
-				userInfo.email?.toLowerCase() !== link.email.toLowerCase() &&
+				userInfo.email?.toLowerCase() !== link.email?.toLowerCase() &&
 				c.context.options.account?.accountLinking?.allowDifferentEmails !== true
 			) {
 				return redirectOnError("email_doesn't_match");
@@ -241,12 +241,12 @@ export const callbackOAuth = createAuthEndpoint(
 			throw c.redirect(toRedirectTo);
 		}
 
-		if (!userInfo.email) {
-			c.context.logger.error(
-				"Provider did not return email. This could be due to misconfiguration in the provider settings.",
-			);
-			return redirectOnError("email_not_found");
-		}
+		// if (!userInfo.email) {
+		// 	c.context.logger.error(
+		// 		"Provider did not return email. This could be due to misconfiguration in the provider settings.",
+		// 	);
+		// 	return redirectOnError("email_not_found");
+		// }
 		const accountData = {
 			providerId: provider.id,
 			accountId: String(userInfo.id),

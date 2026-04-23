@@ -786,7 +786,7 @@ export const createInternalAdapter = (
 			);
 		},
 		findOAuthUser: async (
-			email: string,
+			email: string | undefined | null,
 			accountId: string,
 			providerId: string,
 		) => {
@@ -817,6 +817,7 @@ export const createInternalAdapter = (
 						accounts: [account],
 					};
 				} else {
+					if (!email) return null;
 					const user = await (await getCurrentAdapter(adapter)).findOne<User>({
 						model: "user",
 						where: [
@@ -836,6 +837,7 @@ export const createInternalAdapter = (
 					return null;
 				}
 			} else {
+				if (!email) return null;
 				const user = await (await getCurrentAdapter(adapter)).findOne<User>({
 					model: "user",
 					where: [

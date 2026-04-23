@@ -6,7 +6,7 @@ type OAuthState = {
 	errorURL?: string;
 	newUserURL?: string;
 	link?: {
-		email: string;
+		email?: string | undefined | null;
 		userId: string;
 	};
 	expiresAt: number;

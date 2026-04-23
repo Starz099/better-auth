@@ -156,7 +156,7 @@ export interface InternalAdapter<
 	deleteSessions(userIdOrSessionTokens: string | string[]): Promise<void>;
 
 	findOAuthUser(
-		email: string,
+		email: string | undefined | null,
 		accountId: string,
 		providerId: string,
 	): Promise<{

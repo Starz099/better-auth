@@ -21,7 +21,7 @@ const stateDataSchema = z.looseObject({
 	oauthState: z.string().optional(),
 	link: z
 		.object({
-			email: z.string(),
+			email: z.string().optional().nullable(),
 			userId: z.coerce.string(),
 		})
 		.optional(),

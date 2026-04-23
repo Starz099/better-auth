@@ -287,15 +287,15 @@ export const signInSocial = <O extends BetterAuthOptions>() =>
 						BASE_ERROR_CODES.FAILED_TO_GET_USER_INFO,
 					);
 				}
-				if (!userInfo.user.email) {
-					c.context.logger.error("User email not found", {
-						provider: c.body.provider,
-					});
-					throw APIError.from(
-						"UNAUTHORIZED",
-						BASE_ERROR_CODES.USER_EMAIL_NOT_FOUND,
-					);
-				}
+				// if (!userInfo.user.email) {
+				// 	c.context.logger.error("User email not found", {
+				// 		provider: c.body.provider,
+				// 	});
+				// 	throw APIError.from(
+				// 		"UNAUTHORIZED",
+				// 		BASE_ERROR_CODES.USER_EMAIL_NOT_FOUND,
+				// 	);
+				// }
 				const data = await handleOAuthUserInfo(c, {
 					userInfo: {
 						...userInfo.user,

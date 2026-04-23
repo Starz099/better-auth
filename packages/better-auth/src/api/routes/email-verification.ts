@@ -14,7 +14,7 @@ import { getSessionFromCtx } from "./session";
 
 export async function createEmailVerificationToken(
 	secret: string,
-	email: string,
+	email: string | undefined | null,
 	/**
 	 * The email to update from
 	 */
@@ -30,7 +30,7 @@ export async function createEmailVerificationToken(
 ) {
 	const token = await signJWT(
 		{
-			email: email.toLowerCase(),
+			email: email?.toLowerCase(),
 			updateTo,
 			...extraPayload,
 		},

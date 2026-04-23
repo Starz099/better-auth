@@ -9,7 +9,7 @@ export async function generateState(
 	c: GenericEndpointContext,
 	link:
 		| {
-				email: string;
+				email: string | undefined | null;
 				userId: string;
 		  }
 		| undefined,
